@@ -29,7 +29,7 @@ async def status():
     devices = snap.get("device_registry", [])
     if isinstance(devices, dict):
         devices = devices.get("data", [])
-    return {"ha_configured": ha.configured, "ha_connected": bool(snap), "entity_count": len(states), "device_count": len(devices), "last_sync": cache.get("synced_at"), "settings": db.get_settings()}
+    return {"ha_configured": ha.configured, "ha_connected": bool(snap), "offline_mode": not ha.configured, "entity_count": len(states), "device_count": len(devices), "last_sync": cache.get("synced_at"), "settings": db.get_settings()}
 
 @app.get("/api/settings")
 async def get_settings():
@@ -44,6 +44,8 @@ async def save_settings(settings: SettingsIn):
 
 @app.post("/api/sync")
 async def sync():
+    if not ha.configured:
+        return {"ok": True, "offline": True, "message": "Offline-Modus: Kein Home-Assistant-Token hinterlegt. Es wurde kein Verbindungsversuch gestartet.", "counts": {"entities": 0}}
     try:
         snapshot = await ha.snapshot()
     except Exception as exc:
@@ -93,7 +95,7 @@ async def validate(body: dict[str, Any]):
 @app.post("/api/install")
 async def install(body: InstallIn):
     if body.confirmation != "INSTALLIEREN":
-        raise HTTPException(400, "Explizite Bestätigung INSTALLIEREN erforderlich")
+        raise HTTPException(400, "Explizite BestÃ¤tigung INSTALLIEREN erforderlich")
     known = {item["entity_id"] for item in (cache.get("snapshot") or {}).get("states", [])}
     result = inspect(body.automation, known)
     if not result["valid"]:
@@ -110,4 +112,3 @@ async def install(body: InstallIn):
     except HomeAssistantError as exc:
         db.audit("automation.install.failed", {"alias": body.alias, "error": str(exc)})
         raise HTTPException(502, str(exc)) from exc
-
