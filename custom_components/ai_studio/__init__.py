@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.components import panel_custom
+from homeassistant.components import frontend
 
 DOMAIN = "ai_studio"
 
@@ -21,5 +21,5 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    panel_custom.async_remove_panel(hass, DOMAIN)
+    frontend.async_remove_panel(hass, DOMAIN)
     return True
