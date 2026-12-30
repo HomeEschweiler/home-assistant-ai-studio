@@ -1,0 +1,7 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "AI Studio ist bereits eingerichtet."
+    }
+  }
+}
