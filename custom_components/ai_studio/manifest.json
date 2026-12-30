@@ -1,0 +1,12 @@
+{
+  "domain": "ai_studio",
+  "name": "Home Assistant AI Studio",
+  "version": "0.2.0",
+  "documentation": "https://github.com/HomeEschweiler/home-assistant-ai-studio",
+  "issue_tracker": "https://github.com/HomeEschweiler/home-assistant-ai-studio/issues",
+  "codeowners": [
+    "@HomeEschweiler"
+  ],
+  "config_flow": true,
+  "iot_class": "local_polling"
+}
