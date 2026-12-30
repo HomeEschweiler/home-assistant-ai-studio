@@ -1,5 +1,5 @@
 name: Home Assistant AI Studio
-version: 0.1.1
+version: 0.1.2
 slug: home_assistant_ai_studio
 description: Deutschsprachiger KI-Automationsmanager mit sicherem Entwurfs- und Freigabeprozess
 url: https://github.com/HomeEschweiler/home-assistant-ai-studio
