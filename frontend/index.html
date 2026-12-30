@@ -1,12 +1,11 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Assistant AI Studio</title><link rel="stylesheet" href="/assets/style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Assistant AI Studio</title><script>window.AI_STUDIO_BASE=window.location.pathname.endsWith('/')?window.location.pathname:window.location.pathname+'/';document.write('<link rel="stylesheet" href="'+window.AI_STUDIO_BASE+'assets/style.css">')</script></head>
 <body>
 <div class="shell">
   <aside><div class="brand"><span class="brand-mark">✦</span><div><strong>AI Studio</strong><small>Home Assistant</small></div></div>
   <nav><button data-view="overview" class="active">◈ Übersicht</button><button data-view="assistant">✦ KI-Assistent</button><button data-view="devices">⌁ Geräte</button><button data-view="automations">↗ Automationen</button><button data-view="settings">⚙ Einstellungen</button></nav>
   <div class="side-note">Sicherer Entwurf<br><span>Änderungen nur nach Freigabe</span></div></aside>
   <main><header><div><p class="eyebrow">HOME ASSISTANT AI STUDIO</p><h1 id="title">Übersicht</h1></div><div class="header-actions"><span id="status-pill" class="pill">Nicht synchronisiert</span><button id="sync" class="button primary">Synchronisieren</button></div></header><section id="app"></section></main>
-</div><script src="/assets/app.js"></script>
+</div><script>document.write('<script src="'+window.AI_STUDIO_BASE+'assets/app.js"><\\/script>')</script>
 </body></html>
-
