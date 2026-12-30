@@ -2,6 +2,34 @@ name: Home Assistant AI Studio
 version: 0.1.0
 slug: home_assistant_ai_studio
 description: Deutschsprachiger KI-Automationsmanager mit sicherem Entwurfs- und Freigabeprozess
+url: https://github.com/HomeEschweiler/home-assistant-ai-studio
+arch:
+  - amd64
+  - aarch64
+  - armv7
+  - armhf
+  - i386
+startup: services
+boot: auto
+init: false
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:robot-outline
+panel_title: AI Studio
+map:
+  - data:rw
+options:
+  log_level: info
+schema:
+  log_level: list(trace|debug|info|warning|error)
+ports:
+  8099/tcp: null
+environment:
+  TZ: Europe/Berlin
+name: Home Assistant AI Studio
+version: 0.1.0
+slug: home_assistant_ai_studio
+description: Deutschsprachiger KI-Automationsmanager mit sicherem Entwurfs- und Freigabeprozess
 url: https://github.com/REPLACE_ME/home-assistant-ai-studio
 arch:
   - amd64
