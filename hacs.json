@@ -1,0 +1,6 @@
+{
+  "name": "Home Assistant AI Studio",
+  "homeassistant": "2024.1.0",
+  "content_in_root": false,
+  "filename": "custom_components/ai_studio"
+}
